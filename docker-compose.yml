@@ -3,6 +3,9 @@ services:
     build: .
     devices:
       - /dev/snd:/dev/snd
+    # The image runs as uid 10001; /dev/snd nodes are root:audio 0660.
+    group_add:
+      - audio
     environment:
       - ALSA_CARD=1
       - ALSA_DEVICE=plughw:1,0
